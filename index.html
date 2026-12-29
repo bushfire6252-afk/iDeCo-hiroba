@@ -170,7 +170,7 @@ P.hawaii='<circle cx="35" cy="13" r="7" fill="#ffd34d"/><path d="M22 42q-3-13 2-
 <script>
 {
 /* 更新したら、ここのバージョンと日付を直す */
-const VER='ver1.0（2026年12月29日）';document.querySelectorAll('[data-ver]').forEach(e=>e.textContent=VER);
+const VER='ver1.1（2026年12月29日）';document.querySelectorAll('[data-ver]').forEach(e=>e.textContent=VER);
 const $=s=>document.querySelector(s),out='<svg class="ic" viewBox="0 0 48 48" width="20" height="20" role="img" aria-label="外部サイト"><path d="M20 10H9v29h29V28M27 8h13v13M39 9 22 26" fill="none" style="stroke-width:5"/></svg>',arr='<svg class="ic ar" viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path d="M17 8l16 16-16 16" fill="none" style="stroke-width:6"/></svg>';
 const TEL='<a href="tel:0456502525">045-650-2525</a>';
 /* 両社の情報。リンク先とメニュー名はここで直す */
@@ -189,7 +189,7 @@ const ext=(u,t,c='')=>`<a class="btn ${c}" href="${u}" target="_blank" rel="noop
 const st=a=>`<ol class="st">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`,li=a=>`<ul class="li">${a.map(x=>`<li>${ico(x[0],34)}<span><b>${x[1]}</b><small>${x[2]}</small></span></li>`).join('')}</ul>`;
 const card=(h,b,c='')=>`<div class="card ${c}"><h2>${h}</h2>${b}</div>`,grid=(b,c='g2')=>`<div class="grid ${c}">${b}</div>`;
 const lead=(h,p,b)=>`<h1>${h}</h1><p>${p}</p>${b}`,log=k=>ext(k.login,`${k.s}にログイン`,'p');
-const APP={i:'https://apps.apple.com/jp/app/id1580926129',a:'https://play.google.com/store/apps/details?id=jp.smtb.smart.lifedesigner'},GAME='https://claude.ai/artifact/AHsngkhyQAscoWLMdRss2j';
+const APP={i:'https://apps.apple.com/jp/app/id1580926129',a:'https://play.google.com/store/apps/details?id=jp.smtb.smart.lifedesigner'},GAME='https://bushfire6252-afk.github.io/iDeCo-life/';
 const M=[['easy','coin','#ffe58a','運用状況の確認','かんたん','アプリで見る'],['detail','coins','#c8f1d4','運用状況の確認','くわしく','商品ごとに見る'],['reissue'],['product','chef','#cfe6ff','運用商品の','確認、変更手続き','運用割合変更、スイッチング'],['u60','case','#e3d9ff','退職時のお手続き','60歳未満','お手続き診断サイトへ',k=>k.u60],['o60','hawaii','#ffdcc2','退職時のお手続き','60歳以上',k=>k.o60[1],k=>k.o60[0]],['game','star','#ffd3e0','ゲーム','イデコライフ','遊んで、つみたて体験',()=>GAME]];
 const menu=r=>M.map(m=>m[0]==='reissue'?`<a class="re" href="#${r}-reissue">ユーザーID・パスワードの再発行手続きはこちら</a>`:`<a class="b${m[0]==='product'?' w':m[0]==='game'?' w gm':''}" style="--t:${m[2]}" ${m[6]?`href="${m[6](RK[r])}" target="_blank" rel="noopener"`:`href="#${r}-${m[0]}"`}>${m[0]==='game'?'<img src="'+IMG['14']+'" alt="" width="540" height="620">':`<i class="t">${ico(m[1],36)}</i>`}<span>${m[3]}</span><b>${m[4]}</b><small>${typeof m[5]==='string'?m[5]:m[5](RK[r])}</small>${m[6]?out:m[0]==='product'?arr:''}</a>`).join('');
 
